@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Github, Image as ImageIcon, Layers, Mail, CheckCircle2 } from "lucide-react";
+import { createPortal } from "react-dom";
+import { Github, Image as ImageIcon, Layers, Mail, CheckCircle2, X } from "lucide-react";
 import { PORTFOLIO_DATA } from "../data/portfolio";
 
 type Project = (typeof PORTFOLIO_DATA.projects)[number];
@@ -48,7 +49,12 @@ const Gallery = ({ slug, title, shots }: { slug: string; title: string; shots: S
     if (!zoom) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setZoom(null);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [zoom]);
 
   return (
@@ -154,20 +160,30 @@ const Gallery = ({ slug, title, shots }: { slug: string; title: string; shots: S
         </div>
       )}
 
-      {zoom && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setZoom(null)}
-          className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 cursor-zoom-out"
-        >
-          <img
-            src={src(zoom)}
-            alt={`${title} — ${zoom.caption}`}
-            className="max-w-full max-h-full object-contain rounded-lg"
-          />
-        </div>
-      )}
+      {zoom &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setZoom(null)}
+            className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 cursor-zoom-out"
+          >
+            <button
+              type="button"
+              aria-label="Cerrar"
+              onClick={() => setZoom(null)}
+              className="absolute top-4 right-4 p-3 rounded-full bg-white/15 text-white hover:bg-white/25"
+            >
+              <X className="w-6 h-6" aria-hidden="true" />
+            </button>
+            <img
+              src={src(zoom)}
+              alt={`${title} — ${zoom.caption}`}
+              className="max-w-full max-h-full object-contain rounded-lg"
+            />
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };
