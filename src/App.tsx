@@ -52,7 +52,17 @@ function App() {
                   </span>
                 </h1>
 
-                <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed mb-8">
+                <p className="text-lg md:text-xl font-semibold text-slate-800 dark:text-slate-200 max-w-xl mb-2">
+                  {PORTFOLIO_DATA.profile.title}
+                </p>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
+                  {PORTFOLIO_DATA.profile.education}
+                </p>
+                <span className="inline-flex items-center gap-2 mb-6 px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                  <span className="w-2 h-2 rounded-full bg-green-500"></span>
+                  {PORTFOLIO_DATA.profile.availability}
+                </span>
+                <p className="text-lg text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed mb-8">
                   {PORTFOLIO_DATA.profile.about}
                 </p>
 
@@ -79,6 +89,23 @@ function App() {
         <section className="px-4 py-12">
           <div className="max-w-6xl mx-auto bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm rounded-[2rem] border border-slate-200/50 dark:border-slate-800/50 shadow-sm">
             <Skills />
+          </div>
+        </section>
+
+        {/* --- SECCIÓN SERVICIOS --- */}
+        <section className="px-4 py-12">
+          <div className="max-w-6xl mx-auto px-6 py-16 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm rounded-[2rem] border border-slate-200/50 dark:border-slate-800/50 shadow-sm">
+            <h2 className="text-3xl font-bold mb-10 text-center tracking-tight">
+              Qué puedo hacer por <span className="text-enterprise-blue">tu negocio</span>
+            </h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {PORTFOLIO_DATA.services.map((s) => (
+                <div key={s.title} className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 shadow-sm">
+                  <h3 className="font-bold mb-2">{s.title}</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">{s.text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

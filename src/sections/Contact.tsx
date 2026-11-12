@@ -51,8 +51,8 @@ const Contact = () => {
           <span className="text-enterprise-blue">Próximo Proyecto</span>
         </h2>
         <p className="text-slate-500 dark:text-slate-400">
-          ¿Buscás un desarrollador con mentalidad ágil y enfoque en
-          escalabilidad?
+          ¿Tenés un negocio con agenda, caja o pedidos? Contame qué necesitás y
+          lo resolvemos.
         </p>
       </div>
 
